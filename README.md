@@ -1,5 +1,11 @@
 # ExpenseFlow — AI-Powered Personal Finance & Expense Management Platform
 
+**Live Application:** https://expenseflow-4fhi.onrender.com/login  
+**API Health Endpoint:** https://expenseflow-4fhi.onrender.com/api/health  
+**Hosted On:** Render Web Service (Node.js) · **Database:** MongoDB Atlas · **AI Inference:** Groq API
+
+> **Note:** ExpenseFlow is deployed on Render's Free Web Service tier — if the instance has spun down due to inactivity, the first request may take ~30–50 seconds to wake up.
+
 ExpenseFlow is a full-stack **MERN** (MongoDB, Express.js, React.js, Node.js) web application enhanced with **Groq GenAI** inference. It enables users to record income and expenses with exact integer-paise precision, monitor monthly category budgets, explore interactive financial charts, and ask natural-language questions or generate reports grounded strictly in verified backend data.
 
 ---
@@ -327,7 +333,18 @@ All Code0 (`frigga.code0`) development activities, prompts, implementation notes
 
 ## Deployment Packaging (Render + MongoDB Atlas)
 
-ExpenseFlow is packaged as a single Render Web Service where Express serves both `/api/*` and the compiled `client/dist` SPA.
+ExpenseFlow is deployed as a single **Render Web Service** where Express serves both `/api/*` and the compiled `client/dist` SPA from the same origin.
+
+### Live Render Service Overview
+
+| Detail | Configuration |
+|---|---|
+| **Live URL** | https://expenseflow-4fhi.onrender.com/login |
+| **Health Check** | https://expenseflow-4fhi.onrender.com/api/health |
+| **Platform & Plan** | Render Web Service (`render.yaml` Blueprint, Node.js runtime, Free tier) |
+| **Database** | MongoDB Atlas (`Cluster0`, TLS encrypted) |
+| **Production Architecture** | Express (`server/src/app.js`) serves `/api/*` and static `client/dist/` assets with `trust proxy: 1`, Render HTTPS termination, Helmet CSP headers, and `Secure` HTTP-only JWT cookies |
+| **Cold Start Behavior** | Free-tier Render instances sleep after inactivity and wake automatically on the next incoming request |
 
 ### Option A: Deploy with Render Blueprint (`render.yaml`)
 
