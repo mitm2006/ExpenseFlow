@@ -1,0 +1,21 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Dependencies & git
+node_modules/
+.git/
+
+# Local planning notes
+writing-block.md
+writing-block (1).md
+
+# Tests, logs & caches
+server/tests/
+server/vitest.config.js
+docs/screenshots/
+*.log
+coverage/
+.vitest/
+.vite/
